@@ -11,7 +11,7 @@
  * - AppNote:
  *
  * \author               Atmel Corporation: http://www.atmel.com \n
- *                       Support email: avr32@atmel.com
+ *                       Support and FAQ: http://support.atmel.no/
  *
  ******************************************************************************/
 
@@ -46,14 +46,7 @@
 #ifndef _USART_H_
 #define _USART_H_
 
-#if __GNUC__
-#  include <avr32/io.h>
-#elif __ICCAVR32__
-#  include <avr32/iouc3a0512.h>
-#else
-#  error Unknown compiler
-#endif
-
+#include <avr32/io.h>
 #include "compiler.h"
 
 
@@ -96,6 +89,7 @@
 #define USART_MODE_IRDA         AVR32_USART_MR_MODE_IRDA        //!< IrDA mode.
 #define USART_MODE_SW_HSH       AVR32_USART_MR_MODE_SOFTWARE    //!< RS232 mode with software handshaking.
 //! @}
+
 
 /*! \name Channel Modes
  */
@@ -170,6 +164,26 @@ typedef struct
   //!   - 1: MSB first.
   int bit_order;
 } iso7816_options_t;
+
+//! Input parameters when initializing ISO7816 modes.
+typedef struct
+{
+  //! Set the frequency of the SPI clock.
+  unsigned long baudrate;
+
+  //! Number of bits to transmit as a character (5 to 9).
+  unsigned char charlength;
+
+  //! Run the channel in testmode: \ref USART_NORMAL_CHMODE, \ref USART_AUTO_ECHO,
+  //! \ref USART_LOCAL_LOOPBACK or \ref USART_REMOTE_LOOPBACK.
+  unsigned char channelmode;  
+  
+  //! Which SPI mode to use when transmitting.
+  unsigned char spimode;
+} usart_spi_options_t;
+  
+  
+
 
 
 //------------------------------------------------------------------------------
@@ -254,8 +268,50 @@ extern int usart_init_rs485(volatile avr32_usart_t *usart, const usart_options_t
  */
 extern int usart_init_iso7816(volatile avr32_usart_t *usart, const iso7816_options_t *opt, int t, long pba_hz);
 
+/*! \brief Sets up the USART to use the SPI mode as master.
+ *
+ * \param usart   Base address of the USART instance.
+ * \param opt     Options needed to set up SPI mode (see \ref usart_spi_options_t).
+ * \param pba_hz  USART module input clock frequency (PBA clock, Hz).
+ *
+ * \retval USART_SUCCESS        Mode successfully initialized.
+ * \retval USART_INVALID_INPUT  One or more of the arguments is out of valid range.
+ */
+extern int usart_init_spi_master(volatile avr32_usart_t *usart, const usart_spi_options_t *opt, long pba_hz);
+
+
+/*! \brief Sets up the USART to use the SPI mode as slave.
+ *
+ * \param usart   Base address of the USART instance.
+ * \param opt     Options needed to set up SPI mode (see \ref usart_spi_options_t).
+ * \param pba_hz  USART module input clock frequency (PBA clock, Hz).
+ *
+ * \retval USART_SUCCESS        Mode successfully initialized.
+ * \retval USART_INVALID_INPUT  One or more of the arguments is out of valid range.
+ */
+extern int usart_init_spi_slave(volatile avr32_usart_t *usart, const usart_spi_options_t *opt, long pba_hz);
+
 //! @}
 
+//------------------------------------------------------------------------------
+/*! \brief Selects slave chip.
+ *
+ * \param usart   Base address of the USART instance.
+ *
+ * \return Status.
+ *   \retval USART_SUCCESS             Success.
+ */
+extern int usart_spi_selectChip(volatile avr32_usart_t *usart);
+
+/*! \brief Unselects slave chip.
+ *
+ * \param usart   Base address of the USART instance.
+ *
+ * \return Status.
+ *   \retval USART_SUCCESS             Success.
+ *   \retval USART_FAILURE             Time out.
+ */
+extern int usart_spi_unselectChip(volatile avr32_usart_t *usart);
 
 //------------------------------------------------------------------------------
 /*! \name Read and Reset Error Status Bits
