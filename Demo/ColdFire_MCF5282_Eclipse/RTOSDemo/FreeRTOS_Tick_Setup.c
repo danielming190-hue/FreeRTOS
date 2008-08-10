@@ -60,10 +60,10 @@ void vApplicationSetupInterrupts( void )
 const unsigned portSHORT usCompareMatchValue = ( ( configCPU_CLOCK_HZ / portPRESCALE_VALUE ) / configTICK_RATE_HZ );
 
     /* Configure interrupt priority and level and unmask interrupt. */
-    MCF_INTC0_ICR55 = ( configKERNEL_INTERRUPT_PRIORITY | ( 1 << 3 ) );
+    MCF_INTC0_ICR55 = ( 2 | ( configKERNEL_INTERRUPT_PRIORITY << 3 ) );
     MCF_INTC0_IMRH &= ~( MCF_INTC_IMRH_INT_MASK55 );
 
-    MCF_INTC0_ICR63 = ( configKERNEL_INTERRUPT_PRIORITY | ( 1 << 3 ) );
+    MCF_INTC0_ICR63 = ( 1 | configKERNEL_INTERRUPT_PRIORITY << 3 );
     MCF_INTC0_IMRH &= ~( MCF_INTC_IMRH_INT_MASK63 );
 
     MCF_PIT0_PCSR |= MCF_PIT_PCSR_PIF;
@@ -74,8 +74,12 @@ const unsigned portSHORT usCompareMatchValue = ( ( configCPU_CLOCK_HZ / portPRES
 
 void __attribute__ ((interrupt)) __cs3_isr_interrupt_119( void )
 {
+unsigned portLONG ulSavedInterruptMask;
+
 	MCF_PIT0_PCSR |= MCF_PIT_PCSR_PIF;
-	vTaskIncrementTick();
+	ulSavedInterruptMask = portSET_INTERRUPT_MASK_FROM_ISR();
+		vTaskIncrementTick();
+	portCLEAR_INTERRUPT_MASK_FROM_ISR( ulSavedInterruptMask );
 
 	#if configUSE_PREEMPTION == 1
 	{
