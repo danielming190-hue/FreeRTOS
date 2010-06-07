@@ -84,7 +84,7 @@
 #define configMAX_CO_ROUTINE_PRIORITIES ( 2 )
 
 #define configUSE_MUTEXES				1
-#define configUSE_COUNTING_SEMAPHORES 	0
+#define configUSE_COUNTING_SEMAPHORES 	1
 #define configUSE_ALTERNATIVE_API 		0
 #define configCHECK_FOR_STACK_OVERFLOW	2
 #define configUSE_RECURSIVE_MUTEXES		1
@@ -115,29 +115,12 @@ NVIC value of 255. */
 #define configLIBRARY_KERNEL_INTERRUPT_PRIORITY	15
 
 /*-----------------------------------------------------------
- * Ethernet configuration.
+ * UART configuration.
  *-----------------------------------------------------------*/
-
-/* MAC address configuration. */
-#define configMAC_ADDR0	0x00
-#define configMAC_ADDR1	0x12
-#define configMAC_ADDR2	0x13
-#define configMAC_ADDR3	0x10
-#define configMAC_ADDR4	0x15
-#define configMAC_ADDR5	0x11
-
-/* IP address configuration. */
-#define configIP_ADDR0		172
-#define configIP_ADDR1		25
-#define configIP_ADDR2		218
-#define configIP_ADDR3		202
-
-/* Netmask configuration. */
-#define configNET_MASK0		255
-#define configNET_MASK1		255
-#define configNET_MASK2		255
-#define configNET_MASK3		0
-
+#define configCOM0_RX_BUFFER_LENGTH		128
+#define configCOM0_TX_BUFFER_LENGTH		128
+#define configCOM1_RX_BUFFER_LENGTH		128
+#define configCOM1_TX_BUFFER_LENGTH		128
 
 #endif /* FREERTOS_CONFIG_H */
 
