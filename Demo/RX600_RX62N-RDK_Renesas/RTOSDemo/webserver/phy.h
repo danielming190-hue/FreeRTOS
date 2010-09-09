@@ -60,7 +60,7 @@ Macro definitions
  *	ICLK = 96MHz
 */
 #define PHY_RESET_WAIT				0x00000020L
-#define PHY_AUTO_NEGOTIATON_WAIT	75L
+#define PHY_AUTO_NEGOTIATON_WAIT	75
 
 #define PHY_AN_ENABLE				0x1200
 #define PHY_AN_10_100_F_H			0xde1

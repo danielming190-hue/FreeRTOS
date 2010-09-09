@@ -160,6 +160,13 @@ int16_t phy_set_autonegotiate( void )
       reg = _phy_read(BASIC_MODE_STATUS_REG);
       count++;
 	  vTaskDelay( 100 / portTICK_RATE_MS );
+	  
+	  /* Make sure we don't break out if reg just contains 0xffff. */
+	  if( reg == 0xffff )
+	  {
+		reg = 0;
+	  }
+	  
   } while (!(reg & 0x0020) && (count < PHY_AUTO_NEGOTIATON_WAIT));
 
   if (count >= PHY_AUTO_NEGOTIATON_WAIT)
