@@ -69,18 +69,18 @@
 #define configUSE_PREEMPTION			1
 #define configUSE_IDLE_HOOK				1
 #define configUSE_TICK_HOOK				1
-#define configCPU_CLOCK_HZ				( 16000000UL )	
+#define configCPU_CLOCK_HZ				( 8000000UL )	
 #define configTICK_RATE_HZ				( ( portTickType ) 1000 )
 #define configMAX_PRIORITIES			( ( unsigned portBASE_TYPE ) 5 )
 #define configMINIMAL_STACK_SIZE		( ( unsigned short ) 60 )
-#define configTOTAL_HEAP_SIZE			( ( size_t ) ( 5 * 1024 ) )
+#define configTOTAL_HEAP_SIZE			( ( size_t ) ( 10 * 1024 ) )
 #define configMAX_TASK_NAME_LEN			( 16 )
 #define configUSE_TRACE_FACILITY		0
 #define configUSE_16_BIT_TICKS			0
 #define configIDLE_SHOULD_YIELD			1
 #define configUSE_MUTEXES				1
 #define configQUEUE_REGISTRY_SIZE		5
-#define configGENERATE_RUN_TIME_STATS	0
+#define configGENERATE_RUN_TIME_STATS	1
 #define configCHECK_FOR_STACK_OVERFLOW	2
 #define configUSE_RECURSIVE_MUTEXES		0
 #define configUSE_MALLOC_FAILED_HOOK	1
@@ -103,6 +103,16 @@ to exclude the API function. */
 
 #define configTICK_INTERRUPT_VECTOR		TIMER0_A0_VECTOR
 
+/* Prevent the following definitions being included when FreeRTOSConfig.h
+is included from an asm file. */
+#ifdef __ICC430__
+	extern void vConfigureTimerForRunTimeStats( void );
+	extern inline unsigned long ulGetRunTimeStatsTime( void );
+	extern volatile unsigned long ulStatsOverflowCount;
+#endif /* __ICCARM__ */
+
+#define portCONFIGURE_TIMER_FOR_RUN_TIME_STATS() vConfigureTimerForRunTimeStats()
+#define portGET_RUN_TIME_COUNTER_VALUE() ulGetRunTimeStatsTime()
 
 #endif /* FREERTOS_CONFIG_H */
 
