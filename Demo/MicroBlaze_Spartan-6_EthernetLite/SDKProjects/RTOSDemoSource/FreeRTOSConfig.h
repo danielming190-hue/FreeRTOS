@@ -95,6 +95,7 @@
 #define configUSE_APPLICATION_TASK_TAG	0
 #define configUSE_COUNTING_SEMAPHORES	1
 #define configMINIMAL_STACK_SIZE		( ( unsigned short ) 80 )
+#define configINTERRUPT_STACK_SIZE		configMINIMAL_STACK_SIZE
 
 /* Co-routine definitions. */
 #define configUSE_CO_ROUTINES 			0
