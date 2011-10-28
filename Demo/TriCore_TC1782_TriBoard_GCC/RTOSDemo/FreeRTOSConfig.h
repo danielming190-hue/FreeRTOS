@@ -75,7 +75,7 @@ peripheral clock. */
 #define configCPU_CLOCK_HZ					( ( unsigned long ) 150000000UL )
 #define configPERIPHERAL_CLOCK_HZ			( ( unsigned long ) configCPU_CLOCK_HZ / 2UL )
 #define configTICK_RATE_HZ					( ( portTickType ) 1000UL )
-#define configMAX_PRIORITIES				( ( unsigned portBASE_TYPE ) 5 )
+#define configMAX_PRIORITIES				( ( unsigned portBASE_TYPE ) 6 )
 #define configMINIMAL_STACK_SIZE			( ( unsigned short ) 128 )
 #define configTOTAL_HEAP_SIZE				( ( size_t ) ( 32 * 1024 ) )
 #define configMAX_TASK_NAME_LEN				( 16 )
@@ -110,8 +110,7 @@ runs from RAM. */
 #define configTIMER_TASK_STACK_DEPTH			configMINIMAL_STACK_SIZE
 
 /* Set the following definitions to 1 to include the API function, or zero
- to exclude the API function.
- We use --gc-sections when linking, so there is no harm is setting all of these to 1 */
+ to exclude the API function. */
 
 #define INCLUDE_vTaskPrioritySet				1
 #define INCLUDE_uxTaskPriorityGet				1
@@ -125,7 +124,7 @@ runs from RAM. */
 #define configKERNEL_INTERRUPT_PRIORITY			1
 
 /* Default definition of configASSERT(). */
-//#define configASSERT( x ) if( ( x ) == 0 ) { portDISABLE_INTERRUPTS(); for( ;; ); }
+#define configASSERT( x ) if( ( x ) == 0 ) 		{ portDISABLE_INTERRUPTS(); for( ;; ); }
 
 #endif /* FREERTOS_CONFIG_H */
 
