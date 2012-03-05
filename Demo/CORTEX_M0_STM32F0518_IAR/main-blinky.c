@@ -59,7 +59,7 @@
  * in main.c.  This file implements the simply blinky style version.
  *
  * NOTE 2:  This file only contains the source code that is specific to the
- * full demo.  Generic functions, such FreeRTOS hook functions, and functions
+ * basic demo.  Generic functions, such FreeRTOS hook functions, and functions
  * required to configure the hardware, are defined in main.c.
  ******************************************************************************
  *
