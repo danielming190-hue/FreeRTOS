@@ -100,11 +100,11 @@ void vParTestInitialise( void )
 {
 unsigned long ul;
 
-	for( l = 0; l < partestNUM_LEDS; l++ )
+	for( ul = 0; ul < partestNUM_LEDS; ul++ )
 	{
 		/* Configure the LED, before ensuring it starts in the off state. */
-		gpio_configure_pin( ulLED[ l ],  ( PIO_OUTPUT_1 | PIO_DEFAULT ) );
-		vParTestSetLED( l, pdFALSE );
+		gpio_configure_pin( ulLED[ ul ],  ( PIO_OUTPUT_1 | PIO_DEFAULT ) );
+		vParTestSetLED( ul, pdFALSE );
 	}
 }
 /*-----------------------------------------------------------*/
