@@ -84,8 +84,9 @@ void vParTestInitialise( void )
 	/* All LEDs output. */	
 	TRISA = ptOUTPUT;	
 	PORTA = ptALL_OFF;
-	
-	mJTAGPortEnable( 0 );
+
+	/* Disable the JTAG. */
+	DDPCONbits.JTAGEN = 0;
 }
 /*-----------------------------------------------------------*/
 
