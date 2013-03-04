@@ -91,7 +91,6 @@
 asm file.  It is valid in a C file, but not valid in an asm file. */
 #ifdef __IAR_SYSTEMS_ICC__
 
-//	#pragma language=extended
 	#pragma system_include
 
 	#include <intrinsics.h>
