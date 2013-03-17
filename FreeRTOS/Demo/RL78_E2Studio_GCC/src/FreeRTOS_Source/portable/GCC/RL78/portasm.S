@@ -75,9 +75,6 @@
 #include "FreeRTOSConfig.h"
 #include "ISR_Support.h"
 
-#define CS                    0xFFFFC
-#define ES                    0xFFFFD
-
 	.global    _vPortYield
 	.global    _vPortStartFirstTask
 	.global    _vPortTickISR
