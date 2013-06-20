@@ -98,12 +98,6 @@ void $Sub$$main(void)
     /* ==== INTC setting ==== */
     R_INTC_Init();
 
-    /* ==== Cache setting ==== */
-//    io_init_cache();
-
-    /* ==== Writeback Cache ==== */
-//    io_cache_writeback();
-
     L1CacheInit();
 
     /* ==== Vector base address setting ==== */
