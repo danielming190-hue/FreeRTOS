@@ -102,22 +102,27 @@ void vParTestInitialise( void )
 	/* P0.0 */
 	PORT0->IOCR0 &= ~( ( 0xFFUL <<  0 ) );
 	PORT0->IOCR0 |= ( 0x80UL <<  0 );
+	vParTestSetLED( 0, pdFALSE );
 
 	/* P0.2 */
 	PORT0->IOCR0 &= ~( ( 0xFFUL << 16 ) );
 	PORT0->IOCR0 |= ( 0x80UL << 16 );
+	vParTestSetLED( 1, pdFALSE );
 
 	/* P0.5 */
 	PORT0->IOCR4 &= ~( ( 0xFFUL << 8 ) );
 	PORT0->IOCR4 |= ( 0x80UL << 8 );
+	vParTestSetLED( 2, pdFALSE );
 
 	/* P0.6 */
 	PORT0->IOCR4 &= ~( ( 0xFFUL << 16 ) );
 	PORT0->IOCR4 |= ( 0x80UL << 16 );
+	vParTestSetLED( 3, pdFALSE );
 
 	/* P0.7 */
 	PORT0->IOCR4 &= ~( ( 0xFFUL << 24 ) );
 	PORT0->IOCR4 |= ( 0x80UL << 24 );
+	vParTestSetLED( 4, pdFALSE );
 }
 /*-----------------------------------------------------------*/
 
@@ -127,12 +132,12 @@ void vParTestSetLED( unsigned long ulLED, signed portBASE_TYPE xValue )
 	{
 		if( xValue == pdTRUE )
 		{
-			/* Turn the LED on. */
+			/* Turn the LED on. */			
 			PORT0->OMR = ( ulLEDBits[ ulLED ] << partstON_SHIFT );
 		}
 		else
 		{
-			/* Turn the LED off. */
+			/* Turn the LED off. */			
 			PORT0->OMR = ( ulLEDBits[ ulLED ] << partstOFF_SHIFT );
 		}
 	}
