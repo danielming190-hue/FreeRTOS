@@ -88,10 +88,10 @@
 #define configUSE_IDLE_HOOK				0
 #define configUSE_TICK_HOOK				1
 #define configCPU_CLOCK_HZ				( SystemCoreClock )
-#define configTICK_RATE_HZ				( ( portTickType ) 1000 )
+#define configTICK_RATE_HZ				( ( portTickType ) 500 )
 #define configMAX_PRIORITIES			( ( unsigned portBASE_TYPE ) 5 )
 #define configMINIMAL_STACK_SIZE		( ( unsigned short ) 60 )
-#define configTOTAL_HEAP_SIZE			( ( size_t ) ( 12000 ) )
+#define configTOTAL_HEAP_SIZE			( ( size_t ) ( 11000 ) )
 #define configMAX_TASK_NAME_LEN			( 5 )
 #define configUSE_TRACE_FACILITY		1
 #define configUSE_16_BIT_TICKS			0
@@ -136,6 +136,11 @@ standard names - or at least those used in the unmodified vector table. */
 #define vPortSVCHandler SVC_Handler
 #define xPortPendSVHandler PendSV_Handler
 #define xPortSysTickHandler SysTick_Handler
+
+/* Bump up the priority of recmuCONTROLLING_TASK_PRIORITY to prevent false
+positive errors being reported considering the priority of other tasks in the
+system. */
+#define recmuCONTROLLING_TASK_PRIORITY ( configMAX_PRIORITIES - 1 )
 
 #endif /* FREERTOS_CONFIG_H */
 
