@@ -1,7 +1,7 @@
 /*
-**      @(#)cstart.c    1.8     $E%
+**      @(#)cstart.c    1.9     $E%
 **
-**  Copyright 1997-2012 Altium BV                                         *
+**  Copyright 1997-2013 Altium BV                                         *
 **
 **      DESCRIPTION:
 **
@@ -17,16 +17,25 @@
 #pragma runtime         BCMSZ                   /* disable runtime error checking for cstart    */
 #pragma warning         750                     /* do not warn about unsaved registers          */
 #pragma section         .text=cstart            /* use: .text.cstart as the section name        */
-#pragma alias           Reset_Handler = _START  /* requirement for CMSIS                        */
-#pragma extern          Reset_Handler           /* required for mil-linking with CMSIS          */
 
 #include <stdlib.h>
 #include <dbg.h>
 
 #define VTOR            (*(volatile unsigned int *)0xE000ED08)
-#define PREF_PCON       (*(volatile unsigned int *)0x58004000)
-#define SCU_GCU_PEEN    (*(volatile unsigned int *)0x5000413C)
-#define SCU_GCU_PEFLAG  (*(volatile unsigned int *)0x50004150)
+/* In the absence of DAVE code engine, CMSIS SystemInit() must perform clock 
+   tree setup. 
+   
+   This decision routine defined here will always return TRUE.
+   
+   When overridden by a definition defined in DAVE code engine, this routine
+   returns FALSE indicating that the code engine has performed the clock setup
+*/   
+#pragma weak AllowPLLInitByStartup
+uint32_t AllowPLLInitByStartup( void )
+{
+        return 1;
+}
+
 
 
 extern  unsigned char   _lc_ub_stack[];
@@ -54,11 +63,8 @@ extern  int     posix_main( void );
 static  char    argcv[__ARGCV_BUFSIZE];
 #endif
 
-void    __interrupt() __frame() _START( void )
+void    __interrupt() __frame() Reset_Handler( void )
 {
-        PREF_PCON |= 0x00010000;                /* Disable Branch prediction */
-        SCU_GCU_PEFLAG =0xFFFFFFFF;             /* Clear existing parity errors if any */
-        SCU_GCU_PEEN = 0;                       /* Disable parity */
 
         /*
          *      Anticipate possible ROM/RAM remapping
