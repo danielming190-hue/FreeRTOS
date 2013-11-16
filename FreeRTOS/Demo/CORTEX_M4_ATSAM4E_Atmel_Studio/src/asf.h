@@ -56,6 +56,14 @@
 #include <compiler.h>
 #include <status_codes.h>
 
+// From module: Display - AAT31XX Backlight Controller
+#include <aat31xx.h>
+
+// From module: Display - ILI93xx LCD Controller
+#include <ili9325_regs.h>
+#include <ili9341_regs.h>
+#include <ili93xx.h>
+
 // From module: Ethernet MAC (GMAC)
 #include <gmac.h>
 
@@ -86,6 +94,9 @@
 
 // From module: SAM4E startup code
 #include <exceptions.h>
+
+// From module: SMC - Static Memory Controller
+#include <smc.h>
 
 // From module: System Clock Control - SAM4E implementation
 #include <sysclk.h>
