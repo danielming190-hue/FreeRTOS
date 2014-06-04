@@ -148,14 +148,14 @@ void vInitialiseTimerForIntQueueTest( void )
 }
 /*-----------------------------------------------------------*/
 
-#pragma interrupt ( Excep_PERIB_INTB128( vect = 128 ) )
+#pragma interrupt ( Excep_PERIB_INTB128( vect = 128, enable ) )
 void Excep_PERIB_INTB128( void )
 {
 	portYIELD_FROM_ISR( xFirstTimerHandler() );
 }
 /*-----------------------------------------------------------*/
 
-#pragma interrupt ( Excep_PERIB_INTB129( vect = 129 ) )
+#pragma interrupt ( Excep_PERIB_INTB129( vect = 129, enable ) )
 void Excep_PERIB_INTB129( void )
 {
 	portYIELD_FROM_ISR( xSecondTimerHandler() );
