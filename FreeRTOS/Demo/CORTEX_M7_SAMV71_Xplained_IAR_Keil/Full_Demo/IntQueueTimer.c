@@ -196,5 +196,9 @@ volatile uint32_t ulDummy;
 	/* Keep a count of the number of interrupts to use as a time base for the
 	run-time stats. */
 	ulHighFrequencyTimerCounts++;
+	
+	/* Prevent compiler warnings about the variable being set but then 
+	unused. */
+	( void ) ulDummy;
 }
 
