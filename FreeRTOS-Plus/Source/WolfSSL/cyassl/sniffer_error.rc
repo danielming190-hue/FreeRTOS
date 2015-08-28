@@ -84,5 +84,10 @@ STRINGTABLE
     68, "Bad DeriveKeys Error"
     69, "Saw ACK for Missing Packet Error"
     70, "Bad Decrypt Operation"
+
+    71, "Decrypt Keys Not Set Up"
+    72, "Late Key Load Error"
+    73, "Got Certificate Status msg"
+    74, "RSA Key Missing Error"
 }
 
