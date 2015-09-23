@@ -81,12 +81,6 @@
 #include "IntQueueTimer.h"
 #include "IntQueue.h"
 
-/* Hardware specifics. */
-#include "iodefine.h"
-
-void vIntQTimerISR0( void ) __attribute__ ((interrupt));
-void vIntQTimerISR1( void ) __attribute__ ((interrupt));
-
 #define tmrTIMER_0_1_FREQUENCY	( 2000UL )
 #define tmrTIMER_2_3_FREQUENCY	( 2111UL )
 
@@ -98,7 +92,7 @@ void vInitialiseTimerForIntQueueTest( void )
 		/* Give write access. */
 		SYSTEM.PRCR.WORD = 0xa502;
 
-		/* Cascade two 8bit timer channels to generate the interrupts. 
+		/* Cascade two 8bit timer channels to generate the interrupts.
 		8bit timer unit 1 (TMR0 and TMR1) and 8bit timer unit 2 (TMR2 and TMR3 are
 		utilised for this test. */
 
@@ -121,11 +115,11 @@ void vInitialiseTimerForIntQueueTest( void )
 		/* 16 bit operation ( count from timer 1,2 ). */
 		TMR0.TCCR.BIT.CSS = 3;
 		TMR2.TCCR.BIT.CSS = 3;
-	
+
 		/* Use PCLK as the input. */
 		TMR1.TCCR.BIT.CSS = 1;
 		TMR3.TCCR.BIT.CSS = 1;
-	
+
 		/* Divide PCLK by 8. */
 		TMR1.TCCR.BIT.CKS = 2;
 		TMR3.TCCR.BIT.CKS = 2;
@@ -148,25 +142,46 @@ void vInitialiseTimerForIntQueueTest( void )
 }
 /*-----------------------------------------------------------*/
 
-/* On vector 128. */
-void vIntQTimerISR0( void )
-{
-	/* Enable interrupts to allow interrupt nesting. */
-	__asm volatile( "setpsw	i" );
+#ifdef __GNUC__
 
+	void vIntQTimerISR0( void ) __attribute__ ((interrupt));
+	void vIntQTimerISR1( void ) __attribute__ ((interrupt));
+
+	void vIntQTimerISR0( void )
+	{
+		/* Enable interrupts to allow interrupt nesting. */
+		__asm volatile( "setpsw	i" );
+
+		portYIELD_FROM_ISR( xFirstTimerHandler() );
+	}
+	/*-----------------------------------------------------------*/
+
+	void vIntQTimerISR1( void )
+	{
+		/* Enable interrupts to allow interrupt nesting. */
+		__asm volatile( "setpsw	i" );
+
+		portYIELD_FROM_ISR( xSecondTimerHandler() );
+	}
+
+#endif /* __GNUC__ */
+
+#ifdef __ICCRX__
+
+#pragma vector = VECT_TMR0_CMIA0
+__interrupt void vT0_1InterruptHandler( void )
+{
+	__enable_interrupt();
 	portYIELD_FROM_ISR( xFirstTimerHandler() );
 }
 /*-----------------------------------------------------------*/
 
-/* On vector 129. */
-void vIntQTimerISR1( void )
+#pragma vector = VECT_TMR2_CMIA2
+__interrupt void vT2_3InterruptHandler( void )
 {
-	/* Enable interrupts to allow interrupt nesting. */
-	__asm volatile( "setpsw	i" );
-
+	__enable_interrupt();
 	portYIELD_FROM_ISR( xSecondTimerHandler() );
 }
 
-
-
+#endif /* __ICCRX__ */
 
