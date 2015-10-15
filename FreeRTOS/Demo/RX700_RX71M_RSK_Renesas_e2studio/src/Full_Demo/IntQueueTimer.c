@@ -68,9 +68,9 @@
 */
 
 /*
- * This file contains the non-portable and therefore RX62N specific parts of
- * the IntQueue standard demo task - namely the configuration of the timers
- * that generate the interrupts and the interrupt entry points.
+ * This file contains the non-portable and therefore RX specific parts of the
+ * IntQueue standard demo task - namely the configuration of the timers that
+ * generate the interrupts and the interrupt entry points.
  */
 
 /* Scheduler includes. */
@@ -92,6 +92,7 @@ void vInitialiseTimerForIntQueueTest( void )
 	/* Ensure interrupts do not start until full configuration is complete. */
 	portENTER_CRITICAL();
 	{
+		/* Give write access. */
 		SYSTEM.PRCR.WORD = 0xa502;
 
 		/* Cascade two 8bit timer channels to generate the interrupts. 
@@ -130,11 +131,9 @@ void vInitialiseTimerForIntQueueTest( void )
 		TMR0.TCR.BIT.CMIEA = 1;
 		TMR2.TCR.BIT.CMIEA = 1;
 
-		/* Map TMR0 CMIA0 interrupt to vector slot B number 128 and set
-		priority above the kernel's priority, but below the max syscall
-		priority. */
-	    ICU.SLIBXR128.BYTE = 3; /* Three is TMR0 compare match A. */
-	    IPR( PERIB, INTB128 ) = configMAX_SYSCALL_INTERRUPT_PRIORITY - 1;
+		/* Set priority and enable interrupt. */
+		ICU.SLIBXR128.BYTE = 3; /* Three is TMR0 compare match A. */
+		IPR( PERIB, INTB128 ) = configMAX_SYSCALL_INTERRUPT_PRIORITY - 1;
 		IEN( PERIB, INTB128 ) = 1;
 
 		/* Ensure that the flag is set to 0, otherwise the interrupt will not be
@@ -142,8 +141,8 @@ void vInitialiseTimerForIntQueueTest( void )
 		IR( PERIB, INTB128 ) = 0;
 
 		/* Do the same for TMR2, but to vector 129. */
-	    ICU.SLIBXR129.BYTE = 9; /* Nine is TMR2 compare match A. */
-	    IPR( PERIB, INTB129 ) = configMAX_SYSCALL_INTERRUPT_PRIORITY - 2;
+		ICU.SLIBXR129.BYTE = 9; /* Nine is TMR2 compare match A. */
+		IPR( PERIB, INTB129 ) = configMAX_SYSCALL_INTERRUPT_PRIORITY - 2;
 		IEN( PERIB, INTB129 ) = 1;
 		IR( PERIB, INTB129 ) = 0;
 	}
