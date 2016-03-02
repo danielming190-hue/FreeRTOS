@@ -81,7 +81,6 @@
 #include "em_burtc.h"
 #include "em_rmu.h"
 #include "em_int.h"
-#include "em_rtc.h"
 #include "sleep.h"
 
 /* SEE THE COMMENTS ABOVE THE DEFINITION OF configCREATE_LOW_POWER_DEMO IN
@@ -323,18 +322,18 @@ void BURTC_IRQHandler( void )
 {
 	ulTickFlag = pdTRUE;
 
-	if( RTC_CompareGet( 0 ) != ulReloadValueForOneTick )
+	if( BURTC_CompareGet( 0 ) != ulReloadValueForOneTick )
 	{
-		/* Set RTC interrupt to one RTOS tick period. */
+		/* Set BURTC interrupt to one RTOS tick period. */
 		BURTC_Enable( false );
 		BURTC_CompareSet( 0, ulReloadValueForOneTick );
 		BURTC_Enable( true );
 	}
 
-	BURTC_IntClear( _RTC_IFC_MASK );
+	BURTC_IntClear( _BURTC_IFC_MASK );
 
-	/* Critical section which protect incrementing the tick*/
-	( void ) portSET_INTERRUPT_MASK_FROM_ISR();
+	/* Critical section which protect incrementing the tick. */
+	portDISABLE_INTERRUPTS();
 	{
 		if( xTaskIncrementTick() != pdFALSE )
 		{
@@ -342,7 +341,7 @@ void BURTC_IRQHandler( void )
 			portNVIC_INT_CTRL_REG = portNVIC_PENDSVSET_BIT;
 		}
 	}
-	portCLEAR_INTERRUPT_MASK_FROM_ISR( 0 );
+	portENABLE_INTERRUPTS();
 }
 
 #endif /* ( configCREATE_LOW_POWER_DEMO == 1 ) */
