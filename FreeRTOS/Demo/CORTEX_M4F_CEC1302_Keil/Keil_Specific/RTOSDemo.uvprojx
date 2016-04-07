@@ -125,47 +125,6 @@
             <HexOffset>0</HexOffset>
             <Oh166RecLen>16</Oh166RecLen>
           </OPTHX>
-          <Simulator>
-            <UseSimulator>0</UseSimulator>
-            <LoadApplicationAtStartup>1</LoadApplicationAtStartup>
-            <RunToMain>1</RunToMain>
-            <RestoreBreakpoints>1</RestoreBreakpoints>
-            <RestoreWatchpoints>1</RestoreWatchpoints>
-            <RestoreMemoryDisplay>1</RestoreMemoryDisplay>
-            <RestoreFunctions>1</RestoreFunctions>
-            <RestoreToolbox>1</RestoreToolbox>
-            <LimitSpeedToRealTime>0</LimitSpeedToRealTime>
-            <RestoreSysVw>1</RestoreSysVw>
-          </Simulator>
-          <Target>
-            <UseTarget>1</UseTarget>
-            <LoadApplicationAtStartup>1</LoadApplicationAtStartup>
-            <RunToMain>1</RunToMain>
-            <RestoreBreakpoints>1</RestoreBreakpoints>
-            <RestoreWatchpoints>1</RestoreWatchpoints>
-            <RestoreMemoryDisplay>1</RestoreMemoryDisplay>
-            <RestoreFunctions>0</RestoreFunctions>
-            <RestoreToolbox>1</RestoreToolbox>
-            <RestoreTracepoints>1</RestoreTracepoints>
-            <RestoreSysVw>1</RestoreSysVw>
-          </Target>
-          <RunDebugAfterBuild>0</RunDebugAfterBuild>
-          <TargetSelection>1</TargetSelection>
-          <SimDlls>
-            <CpuDll></CpuDll>
-            <CpuDllArguments></CpuDllArguments>
-            <PeripheralDll></PeripheralDll>
-            <PeripheralDllArguments></PeripheralDllArguments>
-            <InitializationFile></InitializationFile>
-          </SimDlls>
-          <TargetDlls>
-            <CpuDll></CpuDll>
-            <CpuDllArguments></CpuDllArguments>
-            <PeripheralDll></PeripheralDll>
-            <PeripheralDllArguments></PeripheralDllArguments>
-            <InitializationFile>init_app.ini</InitializationFile>
-            <Driver>BIN\UL2CM3.DLL</Driver>
-          </TargetDlls>
         </DebugOption>
         <Utilities>
           <Flash1>
@@ -621,19 +580,9 @@
               <FilePath>..\main_full\IntQueueTimer.c</FilePath>
             </File>
             <File>
-              <FileName>BlockQ.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\..\Common\Minimal\BlockQ.c</FilePath>
-            </File>
-            <File>
               <FileName>countsem.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\..\Common\Minimal\countsem.c</FilePath>
-            </File>
-            <File>
-              <FileName>recmutex.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\..\Common\Minimal\recmutex.c</FilePath>
             </File>
             <File>
               <FileName>semtest.c</FileName>
@@ -661,24 +610,14 @@
               <FilePath>..\peripheral_library\basic_timer\btimer_perphl.c</FilePath>
             </File>
             <File>
-              <FileName>pcr_api.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\peripheral_library\pcr\pcr_api.c</FilePath>
-            </File>
-            <File>
               <FileName>pcr_perphl.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\peripheral_library\pcr\pcr_perphl.c</FilePath>
             </File>
             <File>
-              <FileName>htimer_api.c</FileName>
+              <FileName>pcr_api.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\peripheral_library\htimer\htimer_api.c</FilePath>
-            </File>
-            <File>
-              <FileName>htimer_perphl.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\peripheral_library\htimer\htimer_perphl.c</FilePath>
+              <FilePath>..\peripheral_library\pcr\pcr_api.c</FilePath>
             </File>
           </Files>
         </Group>
