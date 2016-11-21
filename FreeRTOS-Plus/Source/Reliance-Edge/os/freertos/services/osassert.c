@@ -43,9 +43,11 @@ void RedOsAssertFail(
     const char *pszFileName,
     uint32_t    ulLineNum)
 {
-    PRINT_ASSERT(pszFileName, ulLineNum);
+  #if REDCONF_OUTPUT == 1
+    IGNORE_ERRORS(PRINT_ASSERT(pszFileName, ulLineNum));
+  #endif
 
-    for( ;; )
+    while(true)
     {
     }
 }
