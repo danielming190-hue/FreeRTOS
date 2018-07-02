@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Trace Recorder Library for Tracealyzer v3.1.2
+ * Trace Recorder Library for Tracealyzer v4.1.1
  * Percepio AB, www.percepio.com
  *
  * trcStreamingPort.c
@@ -41,7 +41,7 @@
  *
  * Tabs are used for indent in this file (1 tab = 4 spaces)
  *
- * Copyright Percepio AB, 2017.
+ * Copyright Percepio AB, 2018.
  * www.percepio.com
  ******************************************************************************/
 
@@ -50,7 +50,7 @@
 #if (TRC_CFG_RECORDER_MODE == TRC_RECORDER_MODE_STREAMING)  
 #if (TRC_USE_TRACEALYZER_RECORDER == 1)
 	
-/* TCP/IP includes */
+/* TCP/IP includes - for lwIP in this case */
 #include "lwip/tcpip.h"
 #include "lwip/sockets.h"
 
@@ -68,11 +68,14 @@ int32_t trcSocketSend( void* data, int32_t size, int32_t* bytesWritten )
   if (new_sd < 0)
     return -1;
   
+  if (bytesWritten == NULL)
+	return -1;
+  
   *bytesWritten = send( new_sd, data, size, 0 );
   if (*bytesWritten < 0)
   {
     /* EWOULDBLOCK may be expected when buffers are full */
-    if (errno != EWOULDBLOCK)
+    if (errno != 0 && errno != EWOULDBLOCK)
     {
       closesocket(new_sd);
       new_sd = -1;
@@ -94,7 +97,7 @@ int32_t trcSocketReceive( void* data, int32_t size, int32_t* bytesRead )
   if ( *bytesRead < 0 )
   {
     /* EWOULDBLOCK may be expected when there is no data to receive */
-    if (errno != EWOULDBLOCK)
+    if (errno != 0 && errno != EWOULDBLOCK)
     {
       closesocket(new_sd);
       new_sd = -1;
